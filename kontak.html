@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontak Kami</title>
+<link rel="stylesheet" href="stylekontak.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="logo">LINGKUNGAN+</div>
+  <nav>
+    <ul>
+      <li><a href="home.html">Beranda</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="galeri.html">Galeri</a></li>
+      <li><a href="edukasi.html">Edukasi</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HALAMAN KONTAK -->
+<section class="kontak-page">
+
+  <h1>Hubungi Kami</h1>
+  <p>Silakan kirim pesan jika ingin berpartisipasi atau bertanya tentang program lingkungan.</p>
+
+  <div class="kontak-container">
+
+    <!-- INFO KONTAK -->
+    <div class="kontak-info">
+      <h3>Informasi Kontak</h3>
+      <p>📍 Alamat: Jl. Raya Narogong 202 Kemang Pratama, Kota Bekasi 17116</p>
+      <p>📞 Telepon: 0812-9874-4542</p>
+      <p>✉️ Email: pratamaalvarodamar@email.com</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="kontak-form">
+      <form id="contactForm">
+  <input type="text" id="nama" placeholder="Nama Anda" required>
+  <input type="email" id="email" placeholder="Email" required>
+  <textarea id="pesan" rows="5" placeholder="Pesan Anda"></textarea>
+  <button type="submit">Kirim Pesan</button>
+  </form>
+    </div>
+
+  </div>
+
+  <a href="home.html" class="btn">Kembali ke Beranda</a>
+
+</section>
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbzC5oDR43r9HzEjCgnHpLgk9zqKIIQ-XNNxvOYqmo8yeDiMkYll-8mKVTYG31KYHQe7Ag/exec";
+
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  fetch(scriptURL,{
+    method:"POST",
+    body: JSON.stringify({
+      nama: document.getElementById("nama").value,
+      email: document.getElementById("email").value,
+      pesan: document.getElementById("pesan").value
+    })
+  })
+  .then(res => {
+    alert("Pesan berhasil dikirim!");
+    
+    // RESET FORM (INI BAGIAN PENTING)
+    form.reset();
+  })
+  .catch(err => alert("Gagal mengirim"));
+
+});
+</script>
+</body>
+</html>

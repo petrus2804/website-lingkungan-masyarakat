@@ -1,0 +1,95 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f4f4f4;
+}
+
+header{
+  background:#0f172a;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+}
+
+.logo{
+  color:#22c55e;
+  font-size:24px;
+  font-weight:bold;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+}
+
+nav ul li{
+  margin-left:20px;
+}
+
+nav ul li a{
+  color:white;
+  text-decoration:none;
+}
+
+nav ul li a:hover{
+  color:#22c55e;
+}
+
+.kontak-page{
+  padding:60px 30px;
+  text-align:center;
+}
+
+.kontak-container{
+  max-width:900px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.kontak-info,
+.kontak-form{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+.kontak-form input,
+.kontak-form textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+}
+
+.kontak-form button{
+  width:100%;
+  padding:10px;
+  background:#22c55e;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  background:#22c55e;
+  color:white;
+  padding:10px 20px;
+  text-decoration:none;
+  border-radius:5px;
+}
+
+@media(max-width:768px){
+  .kontak-container{
+    grid-template-columns:1fr;
+  }
+}
